@@ -91,7 +91,7 @@ GitHub Actions runs the complete test suite on Ubuntu, Windows, and macOS. The w
 
 Each matrix job installs project dependencies, installs Chromium, and executes the full Pytest suite on its operating system.
 
-The [November 23, 2026 workflow run #3](https://github.com/demrkmoore-cell/QA-Automation-Framework/actions/runs/45229030072) completed successfully across all three operating systems.
+The [GitHub Actions workflow history](https://github.com/demrkmoore-cell/QA-Automation-Framework/actions) shows the current Ubuntu, Windows, and macOS matrix runs. Open the latest successful run to inspect its commit, job results, and logs.
 
 ## Current Test Results
 
