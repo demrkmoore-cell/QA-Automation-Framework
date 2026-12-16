@@ -1,3 +1,6 @@
+from decimal import Decimal
+from html import escape
+
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
@@ -10,14 +13,14 @@ class Product(BaseModel):
     id: int
     name: str
     category: str
-    price: float
+    price: Decimal
     stock: int
 
 
 PRODUCTS = [
-    Product(id=1, name="Mechanical Keyboard", category="Peripherals", price=79.99, stock=15),
-    Product(id=2, name="Wireless Mouse", category="Peripherals", price=39.99, stock=25),
-    Product(id=3, name="USB-C Hub", category="Accessories", price=49.99, stock=10),
+    Product(id=1, name="Mechanical Keyboard", category="Peripherals", price=Decimal("79.99"), stock=15),
+    Product(id=2, name="Wireless Mouse", category="Peripherals", price=Decimal("39.99"), stock=25),
+    Product(id=3, name="USB-C Hub", category="Accessories", price=Decimal("49.99"), stock=10),
 ]
 
 
@@ -60,8 +63,8 @@ def products_page():
         rows += f"""
         <tr>
             <td>{product.id}</td>
-            <td>{product.name}</td>
-            <td>{product.category}</td>
+            <td>{escape(product.name)}</td>
+            <td>{escape(product.category)}</td>
             <td>${product.price:.2f}</td>
             <td>{product.stock}</td>
         </tr>
