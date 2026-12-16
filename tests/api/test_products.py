@@ -52,3 +52,34 @@ async def test_search_products(api_client):
 
     assert len(results) == 1
     assert results[0]["name"] == "Mechanical Keyboard"
+
+
+@pytest.mark.anyio
+async def test_products_page_escapes_untrusted_product_text(api_client, monkeypatch):
+    from app.main import Product, PRODUCTS
+    import app.main as app_module
+
+    original_products = app_module.PRODUCTS
+    monkeypatch.setattr(
+        app_module,
+        "PRODUCTS",
+        [
+            Product(
+                id=99,
+                name='<script>alert("xss")</script>',
+                category='<img src=x onerror=alert(1)>',
+                price="12.50",
+                stock=1,
+            )
+        ],
+    )
+
+    try:
+        response = await api_client.get("/products-page")
+    finally:
+        monkeypatch.setattr(app_module, "PRODUCTS", original_products)
+
+    assert response.status_code == 200
+    assert '<script>alert("xss")</script>' not in response.text
+    assert '&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;' in response.text
+    assert '&lt;img src=x onerror=alert(1)&gt;' in response.text
